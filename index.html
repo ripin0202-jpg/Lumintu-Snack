@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#17251d">
-  <meta name="description" content="Lumintu Snack POS - aplikasi kasir offline untuk Android">
-  <title>Lumintu Snack POS</title>
+  <meta name="description" content="Lumintu Snack - aplikasi kasir offline untuk Android">
+  <title>Lumintu Snack</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
@@ -14,14 +14,16 @@
   <header class="topbar">
     <button class="brand" id="brandHome" aria-label="Beranda">
       <span class="brand-mark">L</span>
-      <span><b>LUMINTU SNACK</b><small>PANDA EDITION · POS</small></span>
+      <span><b>LUMINTU SNACK</b><small>SISTEM KASIR</small></span>
     </button>
+    <button class="mobile-menu-btn" id="mobileMenu" aria-label="Buka menu">☰</button>
     <div class="top-actions">
       <span class="offline-pill"><i></i> Offline siap</span>
       <button class="icon-btn" id="backupQuick" title="Backup data">⇧</button>
     </div>
   </header>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <div class="app-shell">
     <aside class="sidebar">
       <nav id="nav">
@@ -64,6 +66,7 @@
             <div class="panel-head"><h2>Keranjang</h2><button id="clearCart" class="text-btn danger-text">Kosongkan</button></div>
             <div id="cartItems" class="cart-items empty">Belum ada produk dipilih.</div>
             <div class="cart-summary">
+              <div class="customer-fields"><label class="field-label">Nama pelanggan (opsional)<input id="customerName" maxlength="80" placeholder="Nama pelanggan"></label><label class="field-label">Alamat pelanggan (opsional)<textarea id="customerAddress" rows="2" placeholder="Alamat pelanggan"></textarea></label></div>
               <label class="field-label">Diskon transaksi (Rp)<input id="cartDiscount" type="number" min="0" value="0"></label>
               <div class="sum-line"><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div>
               <div class="sum-line"><span>Diskon</span><b id="cartDiscountText">Rp0</b></div>
@@ -106,7 +109,7 @@
       <section class="page" id="page-pengaturan">
         <div class="page-heading"><div><p class="eyebrow">KONFIGURASI</p><h1>Pengaturan</h1><p class="muted">Identitas toko, printer, dan keamanan data.</p></div></div>
         <div class="settings-grid">
-          <article class="panel"><h2>Identitas toko</h2><form id="storeForm" class="form-stack"><label>Nama toko<input id="storeName" value="Lumintu Snack"></label><label>Alamat toko<textarea id="storeAddress" rows="2" placeholder="Alamat toko"></textarea></label><label>Nomor telepon<input id="storePhone" placeholder="Nomor telepon"></label><label>Pesan di bagian bawah nota<input id="receiptFooter" value="Terima kasih telah berbelanja!"></label><button class="primary">Simpan identitas</button></form></article>
+          <article class="panel"><h2>Identitas toko & desain nota</h2><form id="storeForm" class="form-stack"><label>Nama toko<input id="storeName" value="Lumintu Snack"></label><label>Alamat toko<textarea id="storeAddress" rows="2" placeholder="Alamat toko"></textarea></label><label>Nomor telepon<input id="storePhone" placeholder="Nomor telepon"></label><div class="section-divider">Header nota</div><label>Judul / teks header<input id="receiptHeader" value="NOTA PEMBELIAN" maxlength="60"></label><label>Logo nota (PNG / JPG)<input id="receiptLogo" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="logo-preview-wrap"><img id="receiptLogoPreview" alt="Pratinjau logo nota"><span id="receiptLogoEmpty">Belum ada logo</span><button type="button" class="text-btn danger-text" id="removeReceiptLogo">Hapus logo</button></div><label>Pesan di bagian bawah nota<input id="receiptFooter" value="Terima kasih telah berbelanja!"></label><button class="primary">Simpan identitas & desain nota</button></form></article>
           <article class="panel"><h2>Printer nota 58 mm</h2><p class="muted">Hubungkan printer BLE yang kompatibel dengan Web Bluetooth dan ESC/POS.</p><div class="printer-status" id="printerStatus">Belum terhubung</div><div class="button-stack"><button class="primary" id="connectPrinter">Hubungkan Bluetooth BLE</button><button class="secondary" id="testPrint">Tes cetak</button><button class="secondary" id="browserPrint">Cetak melalui Android</button></div><p class="tiny muted">Jika printer Panda menggunakan Bluetooth Classic (SPP), browser tidak dapat mengaksesnya langsung. Gunakan aplikasi printer bawaan/pendamping atau perangkat penghubung yang kompatibel.</p></article>
           <article class="panel"><h2>Data & backup</h2><p class="muted">Data tersimpan lokal pada browser/perangkat ini. Backup secara rutin agar data aman.</p><div class="button-stack"><button class="primary" id="backupData">Unduh backup JSON</button><label class="secondary file-label">Pulihkan backup JSON<input type="file" id="restoreData" accept="application/json"></label><button class="danger" id="clearAllData">Hapus seluruh data aplikasi</button></div></article>
           <article class="panel"><h2>Informasi aplikasi</h2><p><b>Lumintu Snack POS</b><br>Versi 1.0.0</p><p class="tiny muted">Aplikasi ini berjalan secara lokal. Untuk penggunaan beberapa HP secara bersamaan diperlukan database/server sinkronisasi terpisah.</p><div class="printer-status" id="storageInfo">Database lokal aktif</div></article>
