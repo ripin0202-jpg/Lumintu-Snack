@@ -1,6 +1,6 @@
 {
-  "name": "Lumintu Snack POS",
-  "short_name": "Lumintu POS",
+  "name": "Lumintu Snack",
+  "short_name": "Lumintu",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

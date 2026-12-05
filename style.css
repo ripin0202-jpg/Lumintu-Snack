@@ -5,3 +5,29 @@
 @media(max-width:620px){.topbar{height:58px;padding:0 13px}.brand-mark{width:33px;height:33px}.brand b{font-size:11px}.offline-pill{display:none}.app-shell{min-height:calc(100vh - 58px)}.sidebar{position:fixed;z-index:15;bottom:0;left:0;right:0;width:auto;height:62px;padding:5px;background:#fff;border-right:0;border-top:1px solid var(--line)}.sidebar nav{display:flex;justify-content:space-around;gap:0}.nav-btn{flex:1;display:flex;flex-direction:column;gap:3px;padding:6px 1px;font-size:17px;border-radius:8px}.nav-btn span{display:block;font-size:8px}.main-content{padding:20px 12px 80px}.page-heading h1{font-size:23px}.page-heading .muted{font-size:10px}.page-heading .primary{padding:10px;font-size:10px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:20px}.two-col,.settings-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-tile{padding:11px;min-height:105px}.pos-layout{gap:10px}.cart-panel{padding:13px}.form-row{grid-template-columns:1fr 1fr}.inline-form{flex-direction:column}.inline-form input{max-width:none}.report-stats{grid-template-columns:repeat(2,1fr)}}
 @media print{body{background:#fff}.topbar,.sidebar,.main-content,.modal{display:none!important}#printRoot{display:block!important}}
 #printRoot{display:none}
+/* Lumintu POS refinement v2 */
+.mobile-menu-btn{display:none;background:#34483b;color:#fff;border-radius:9px;width:38px;height:38px;font-size:19px;align-items:center;justify-content:center}
+.section-divider{font:800 10px Manrope;letter-spacing:1.2px;text-transform:uppercase;color:#87938a;border-bottom:1px solid var(--line);padding:12px 0 7px}
+.logo-preview-wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px;border:1px dashed #d6dfd6;border-radius:10px;background:#fafcf9;font-size:11px;color:var(--muted)}
+.logo-preview-wrap img{max-width:100px;max-height:58px;object-fit:contain}.logo-preview-wrap img[hidden],.logo-preview-wrap span[hidden]{display:none}
+.customer-fields{display:grid;gap:9px;padding:11px;background:#f7f9f6;border:1px solid var(--line);border-radius:10px}
+.receipt-header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.45}.receipt-logo{display:block;max-width:34mm;max-height:22mm;object-fit:contain;margin:0 auto 5px}.receipt-store{font-size:15px;letter-spacing:.3px}.receipt-heading{display:block;margin-top:5px}.receipt-footer{text-align:center;display:block;margin-top:8px}
+/* More polished dashboard surfaces */
+#page-dashboard .stat-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff 65%,#f0f5ed);min-height:126px}
+#page-dashboard .stat-card:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;right:-22px;top:-25px;background:#eaf1e6}
+#page-dashboard .stat-card strong{position:relative;z-index:1;color:#254b35;font-size:26px}
+#page-dashboard .panel{box-shadow:0 10px 30px rgba(24,43,31,.045)}
+#page-dashboard .page-heading{padding:22px 24px;background:linear-gradient(115deg,#eaf1e7,#f8faf6 70%);border:1px solid #e1e9df;border-radius:16px}
+#page-dashboard .page-heading h1{font-size:30px}
+#page-dashboard .chart-bar{background:linear-gradient(180deg,#a6c78f,#477452)}
+@media(max-width:620px){
+  .mobile-menu-btn{display:flex;order:-1;margin-right:8px;flex-shrink:0}
+  .topbar{justify-content:flex-start;gap:5px}.brand{flex:1}.top-actions{margin-left:auto}
+  .sidebar{position:fixed;z-index:31;top:58px;bottom:0;left:0;right:auto;width:min(280px,82vw);height:auto;padding:18px 13px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 35px rgba(0,0,0,.12);border:0;border-right:1px solid var(--line);justify-content:flex-start}
+  .sidebar nav{display:grid;gap:5px}.nav-btn{display:flex;flex-direction:row;justify-content:flex-start;gap:12px;padding:13px;border-radius:10px}.nav-btn span{display:block;font-size:13px}.side-foot{display:block;margin-top:auto}
+  .sidebar-backdrop{display:block;position:fixed;inset:58px 0 0;background:#10201777;z-index:30;opacity:0;visibility:hidden;transition:.2s}
+  body.menu-open .sidebar{transform:translateX(0)}body.menu-open .sidebar-backdrop{opacity:1;visibility:visible}
+  .main-content{padding-bottom:24px}
+  #page-dashboard .page-heading{padding:17px;border-radius:13px}#page-dashboard .page-heading h1{font-size:25px}
+}
+@media(min-width:621px){.sidebar-backdrop{display:none}}
