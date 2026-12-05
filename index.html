@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Lumintu Snack POS - aplikasi kasir offline untuk Android">
+  <title>Lumintu Snack POS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brandHome" aria-label="Beranda">
+      <span class="brand-mark">L</span>
+      <span><b>LUMINTU SNACK</b><small>PANDA EDITION · POS</small></span>
+    </button>
+    <div class="top-actions">
+      <span class="offline-pill"><i></i> Offline siap</span>
+      <button class="icon-btn" id="backupQuick" title="Backup data">⇧</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav id="nav">
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-page="kasir">▣ <span>Kasir</span></button>
+        <button class="nav-btn" data-page="produk">▤ <span>Produk</span></button>
+        <button class="nav-btn" data-page="kategori">▧ <span>Kategori</span></button>
+        <button class="nav-btn" data-page="transaksi">◷ <span>Transaksi</span></button>
+        <button class="nav-btn" data-page="stok">▥ <span>Stok</span></button>
+        <button class="nav-btn" data-page="laporan">▨ <span>Laporan</span></button>
+        <button class="nav-btn" data-page="pengaturan">⚙ <span>Pengaturan</span></button>
+      </nav>
+      <div class="side-foot">Versi 1.0.0 · Data tersimpan di perangkat</div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><p class="eyebrow">RINGKASAN TOKO</p><h1>Dashboard</h1><p class="muted" id="todayLabel"></p></div><button class="primary" data-go="kasir">＋ Transaksi baru</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Omzet hari ini</span><strong id="statRevenue">Rp0</strong><small id="statRevenueNote">Total penjualan</small></article>
+          <article class="stat-card"><span>Transaksi hari ini</span><strong id="statOrders">0</strong><small>Nota berhasil dibuat</small></article>
+          <article class="stat-card"><span>Produk terdaftar</span><strong id="statProducts">0</strong><small>Produk aktif</small></article>
+          <article class="stat-card"><span>Stok menipis</span><strong id="statLow">0</strong><small>Perlu diperiksa</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><h2>Penjualan 7 hari</h2><span class="muted">Omzet harian</span></div><div id="salesChart" class="chart"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Produk terlaris</h2><span class="muted">Berdasarkan jumlah terjual</span></div><div id="bestProducts" class="simple-list empty">Belum ada transaksi.</div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><h2>Transaksi terbaru</h2><button class="text-btn" data-go="transaksi">Lihat semua →</button></div><div id="recentTransactions"></div></article>
+      </section>
+
+      <section class="page" id="page-kasir">
+        <div class="page-heading"><div><p class="eyebrow">POINT OF SALE</p><h1>Kasir</h1><p class="muted">Pilih produk, atur jumlah, lalu proses pembayaran.</p></div><span class="tag">Transaksi baru</span></div>
+        <div class="pos-layout">
+          <div class="pos-products">
+            <div class="toolbar"><input id="productSearch" placeholder="Cari nama / SKU / barcode..." autocomplete="off"><select id="posCategory"><option value="">Semua kategori</option></select></div>
+            <div id="productGrid" class="product-grid"></div>
+          </div>
+          <aside class="cart-panel panel">
+            <div class="panel-head"><h2>Keranjang</h2><button id="clearCart" class="text-btn danger-text">Kosongkan</button></div>
+            <div id="cartItems" class="cart-items empty">Belum ada produk dipilih.</div>
+            <div class="cart-summary">
+              <label class="field-label">Diskon transaksi (Rp)<input id="cartDiscount" type="number" min="0" value="0"></label>
+              <div class="sum-line"><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div>
+              <div class="sum-line"><span>Diskon</span><b id="cartDiscountText">Rp0</b></div>
+              <div class="sum-line total"><span>Total</span><b id="cartTotal">Rp0</b></div>
+              <label class="field-label">Metode pembayaran<select id="paymentMethod"><option>Tunai</option><option>Transfer</option><option>QRIS</option><option>Debit</option><option>Lainnya</option></select></label>
+              <label class="field-label">Uang diterima (Rp)<input id="cashReceived" type="number" min="0" placeholder="Masukkan nominal"></label>
+              <div class="sum-line"><span>Kembalian</span><b id="changeDue">Rp0</b></div>
+              <button id="checkoutBtn" class="primary full">Bayar & Simpan Transaksi</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-produk">
+        <div class="page-heading"><div><p class="eyebrow">KATALOG</p><h1>Produk</h1><p class="muted">Tambahkan produk sebanyak kebutuhan operasional toko.</p></div><button class="primary" id="addProductBtn">＋ Tambah produk</button></div>
+        <div class="panel"><div class="toolbar"><input id="productTableSearch" placeholder="Cari produk..."><button class="secondary" id="exportProducts">Ekspor CSV</button></div><div id="productsTable"></div></div>
+      </section>
+
+      <section class="page" id="page-kategori">
+        <div class="page-heading"><div><p class="eyebrow">PENGELOMPOKAN</p><h1>Kategori produk</h1><p class="muted">Contoh: Makanan, Minuman, Snack, Paket.</p></div></div>
+        <article class="panel"><form id="categoryForm" class="inline-form"><input id="categoryName" placeholder="Nama kategori baru" required><button class="primary">Tambah kategori</button></form><div id="categoryList"></div></article>
+      </section>
+
+      <section class="page" id="page-transaksi">
+        <div class="page-heading"><div><p class="eyebrow">RIWAYAT</p><h1>Transaksi</h1><p class="muted">Periksa detail dan cetak ulang nota.</p></div><button class="secondary" id="exportTransactions">Ekspor CSV</button></div>
+        <article class="panel"><div class="toolbar"><input id="transactionSearch" placeholder="Cari nomor nota / metode pembayaran..."><input id="transactionDate" type="date"></div><div id="transactionsTable"></div></article>
+      </section>
+
+      <section class="page" id="page-stok">
+        <div class="page-heading"><div><p class="eyebrow">INVENTORI</p><h1>Stok barang</h1><p class="muted">Atur stok masuk dan pantau stok menipis.</p></div></div>
+        <article class="panel"><div class="toolbar"><input id="stockSearch" placeholder="Cari produk..."></div><div id="stockTable"></div></article>
+      </section>
+
+      <section class="page" id="page-laporan">
+        <div class="page-heading"><div><p class="eyebrow">ANALISIS USAHA</p><h1>Laporan</h1><p class="muted">Ringkasan penjualan dan estimasi laba kotor.</p></div><button class="secondary" id="exportReport">Unduh laporan CSV</button></div>
+        <article class="panel"><div class="toolbar"><label>Dari <input id="reportFrom" type="date"></label><label>Sampai <input id="reportTo" type="date"></label><button class="primary" id="applyReport">Tampilkan</button></div><div class="stats-grid report-stats"><div class="stat-card"><span>Omzet</span><strong id="reportRevenue">Rp0</strong></div><div class="stat-card"><span>Modal barang terjual</span><strong id="reportCost">Rp0</strong></div><div class="stat-card"><span>Estimasi laba kotor</span><strong id="reportProfit">Rp0</strong></div><div class="stat-card"><span>Jumlah transaksi</span><strong id="reportCount">0</strong></div></div><div id="reportDetails"></div></article>
+        <article class="panel"><div class="panel-head"><h2>Pengeluaran operasional</h2><button class="primary" id="addExpense">＋ Tambah pengeluaran</button></div><div id="expenseList"></div></article>
+      </section>
+
+      <section class="page" id="page-pengaturan">
+        <div class="page-heading"><div><p class="eyebrow">KONFIGURASI</p><h1>Pengaturan</h1><p class="muted">Identitas toko, printer, dan keamanan data.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><h2>Identitas toko</h2><form id="storeForm" class="form-stack"><label>Nama toko<input id="storeName" value="Lumintu Snack"></label><label>Alamat toko<textarea id="storeAddress" rows="2" placeholder="Alamat toko"></textarea></label><label>Nomor telepon<input id="storePhone" placeholder="Nomor telepon"></label><label>Pesan di bagian bawah nota<input id="receiptFooter" value="Terima kasih telah berbelanja!"></label><button class="primary">Simpan identitas</button></form></article>
+          <article class="panel"><h2>Printer nota 58 mm</h2><p class="muted">Hubungkan printer BLE yang kompatibel dengan Web Bluetooth dan ESC/POS.</p><div class="printer-status" id="printerStatus">Belum terhubung</div><div class="button-stack"><button class="primary" id="connectPrinter">Hubungkan Bluetooth BLE</button><button class="secondary" id="testPrint">Tes cetak</button><button class="secondary" id="browserPrint">Cetak melalui Android</button></div><p class="tiny muted">Jika printer Panda menggunakan Bluetooth Classic (SPP), browser tidak dapat mengaksesnya langsung. Gunakan aplikasi printer bawaan/pendamping atau perangkat penghubung yang kompatibel.</p></article>
+          <article class="panel"><h2>Data & backup</h2><p class="muted">Data tersimpan lokal pada browser/perangkat ini. Backup secara rutin agar data aman.</p><div class="button-stack"><button class="primary" id="backupData">Unduh backup JSON</button><label class="secondary file-label">Pulihkan backup JSON<input type="file" id="restoreData" accept="application/json"></label><button class="danger" id="clearAllData">Hapus seluruh data aplikasi</button></div></article>
+          <article class="panel"><h2>Informasi aplikasi</h2><p><b>Lumintu Snack POS</b><br>Versi 1.0.0</p><p class="tiny muted">Aplikasi ini berjalan secara lokal. Untuk penggunaan beberapa HP secara bersamaan diperlukan database/server sinkronisasi terpisah.</p><div class="printer-status" id="storageInfo">Database lokal aktif</div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="modal">
+    <form id="productForm" method="dialog" class="form-stack">
+      <div class="modal-head"><h2 id="productDialogTitle">Tambah produk</h2><button type="button" class="icon-btn" data-close="productDialog">×</button></div>
+      <input type="hidden" id="editProductId">
+      <label>Nama produk<input id="pName" required maxlength="100" placeholder="Contoh: Keripik Pisang"></label>
+      <div class="form-row"><label>SKU / Barcode<input id="pSku" placeholder="Opsional"></label><label>Kategori<select id="pCategory"></select></label></div>
+      <div class="form-row"><label>Harga jual (Rp)<input id="pPrice" type="number" min="0" required></label><label>Harga modal (Rp)<input id="pCost" type="number" min="0" value="0"></label></div>
+      <div class="form-row"><label>Stok awal<input id="pStock" type="number" min="0" value="0"></label><label>Batas stok minimum<input id="pMinStock" type="number" min="0" value="5"></label></div>
+      <label>Satuan<input id="pUnit" value="pcs" placeholder="pcs / porsi / bungkus"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="productDialog">Batal</button><button class="primary">Simpan produk</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal"><div class="form-stack"><div class="modal-head"><h2>Detail transaksi</h2><button class="icon-btn" data-close="detailDialog">×</button></div><div id="transactionDetail"></div></div></dialog>
+  <dialog id="simpleDialog" class="modal"><form id="simpleForm" method="dialog" class="form-stack"><div class="modal-head"><h2 id="simpleTitle">Tambah data</h2><button type="button" class="icon-btn" data-close="simpleDialog">×</button></div><div id="simpleFields"></div><div class="modal-actions"><button type="button" class="secondary" data-close="simpleDialog">Batal</button><button class="primary">Simpan</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
